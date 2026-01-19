@@ -1,12 +1,11 @@
 import os, time, json
 if os.name == "nt":
     import msvcrt as getch
-    def clearScreen(): os.system("cls")
 else:
     import getch as getch
-    def clearScreen(): os.system("clear")
 
-# [ Threaded ]
+from tement.utils import clearScreen
+
 def handleSize():
     global width, length, resizeFlag
     while True:
@@ -18,7 +17,6 @@ def handleSize():
             resizeFlag = True
         time.sleep(.001)
 
-# [ Non-threaded ]
 def handleFormat():
     global resizeFlag, width, length
     newWidth = os.get_terminal_size().columns

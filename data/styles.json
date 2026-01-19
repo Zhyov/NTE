@@ -1,0 +1,22 @@
+{
+    "single": {
+        "vertical": "│",
+        "horizontal": "─",
+        "top_left": "┌",
+        "top_right": "┐",
+        "bottom_left": "└",
+        "bottom_right": "┘",
+        "left_separator": "├",
+        "right_separator": "┤"
+    },
+    "double": {
+        "vertical": "║",
+        "horizontal": "═",
+        "top_left": "╔",
+        "top_right": "╗",
+        "bottom_left": "╚",
+        "bottom_right": "╝",
+        "left_separator": "╠",
+        "right_separator": "╣"
+    }
+}

@@ -1,3 +1,5 @@
+from tement.utils import clearScreen
+
 def buildBorders(type : list, title : str = None):
     global width
     if 'continue' not in type:
