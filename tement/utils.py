@@ -1,4 +1,10 @@
-import os, time, msvcrt, json
+import os, time, json
+if os.name == "nt":
+    import msvcrt as getch
+    def clearScreen(): os.system("cls")
+else:
+    import getch as getch
+    def clearScreen(): os.system("clear")
 
 # [ Functions ]
 # [[ Handle ]]
@@ -24,7 +30,7 @@ def handleFormat():
         length = newLength
         resizeFlag = True
     if resizeFlag:
-        os.system('cls')
+        clearScreen()
         print("\033[H", end='')
         resizeFlag = False
 
@@ -155,13 +161,13 @@ def handleKeys(key, list : list, functions : list):
     if key == b'H' and list != None: handleArrows('up', len(list))
     elif key == b'P' and list != None: handleArrows('down', len(list))
     elif key == b'\r' and functions != None:
-        os.system('cls')
+        clearScreen()
         handleEnter(functions)
     elif key == b'\x1b':
         exit()
 
 def fetchKeys(list : list, functions : list):
-    key = msvcrt.getch()
+    key = getch.getch()
     if list == None and functions == None: return [key, key.decode()]
     else: handleKeys(key, list, functions)
 
@@ -185,7 +191,7 @@ def buildInput(top : str, bottom : str, texts : list, inputString : str, command
     buildBorders(['title', 'merge', 'finish'], bottom)
     if resizeFlag:
         resizeFlag = False
-        os.system('cls')
+        clearScreen()
         buildInput(top, bottom, texts, inputString, command)
     for text in texts:
         index = texts.index(text)
@@ -206,11 +212,11 @@ def buildInput(top : str, bottom : str, texts : list, inputString : str, command
     detected = fetchKeys(None, None)
     letter = detected[1]
     if detected[0] == b'\r':
-        os.system('cls')
+        clearScreen()
         handleCommand(command, typed)
     else:
         if letter != None: typed += letter
-        os.system('cls')
+        clearScreen()
         buildInput(top, bottom, texts, inputString, command, typed)
 
 def buildText(top : str, bottom : str, texts : list, functions : list, options : list = None, descriptions : list = None):
@@ -221,7 +227,7 @@ def buildText(top : str, bottom : str, texts : list, functions : list, options :
     buildBorders(['title', 'merge', 'finish'], bottom)
     if resizeFlag:
         resizeFlag = False
-        os.system('cls')
+        clearScreen()
         buildText(top, bottom, texts, functions, options, descriptions)
     for text in texts:
         index = texts.index(text)
@@ -253,10 +259,10 @@ def buildText(top : str, bottom : str, texts : list, functions : list, options :
     if options:
         fetchKeys(options, functions)
         buildText(top, bottom, texts, functions, options, descriptions)
-        os.system('cls')
+        clearScreen()
     else:
         fetchKeys(None)
-        os.system('cls')
+        clearScreen()
         buildText(top, bottom, texts, descriptions)
 
 def buildOption(top : str, bottom : str, options : list, functions : list, descriptions : list = None):
@@ -274,10 +280,10 @@ def buildOption(top : str, bottom : str, options : list, functions : list, descr
     buildBorders(['continue', 'finish'])
     if resizeFlag:
         resizeFlag = False
-        os.system('cls')
+        clearScreen()
         buildOption(top, bottom, options, functions, descriptions)
     fetchKeys(options, functions)
-    os.system('cls')
+    clearScreen()
     buildOption(top, bottom, options, functions, descriptions)
 
 def build(load : str):
