@@ -1,7 +1,7 @@
 # Reused file from my other project "HAP"
 
 import json, os
-from tement.utils import resourcePath
+from tement.utils.commands import resourcePath
 
 CONFIG_PATH = resourcePath(os.path.join("tement", "data", "config.json"))
 

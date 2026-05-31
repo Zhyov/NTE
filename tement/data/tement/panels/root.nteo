@@ -1,0 +1,7 @@
+{
+    "name": "Menu",
+    "type": "option",
+    "options": ["Option 1", "Option 2", "Exit"],
+    "functions": ["exit", "exit", "exit"],
+    "descriptions": ["Option 1 Test", "Option 2 Test", ""]
+}
